@@ -14,8 +14,8 @@ services:
     expose:
       - 80
     environment:
-      # The host's zone, from .env (TZ there), else Europe/Berlin.
-      TZ: ${TZ:-Europe/Berlin}
+      # The host's zone, from TIMEZONE in .env (the container's TZ).
+      TZ: ${TIMEZONE}
     networks:
       - traefik
     labels:
