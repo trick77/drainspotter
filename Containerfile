@@ -9,6 +9,8 @@ COPY . .
 RUN npm run build
 
 FROM nginx:alpine
+# Zoneinfo for TZ (compose.yaml): the base image ships none.
+RUN apk add --no-cache tzdata
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx-main.conf /etc/nginx/nginx.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf

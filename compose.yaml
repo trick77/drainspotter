@@ -13,6 +13,9 @@ services:
       start_period: 10s
     expose:
       - 80
+    environment:
+      # The host's zone, from .env (TZ there), else Europe/Berlin.
+      TZ: ${TZ:-Europe/Berlin}
     networks:
       - traefik
     labels:
@@ -21,8 +24,6 @@ services:
       traefik.http.routers.drainspotter.rule: "Host(`drainspotter.example.com`)"
       traefik.http.routers.drainspotter.entrypoints: "websecure"
       traefik.http.routers.drainspotter.tls.certresolver: "letsencrypt"
-    volumes:
-      - "/etc/localtime:/etc/localtime:ro"
 
 networks:
   traefik:
