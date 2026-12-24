@@ -42,10 +42,8 @@
 
 ## Git / GitHub
 
-- Default branch is `master`. Never push to `master` directly — feature branch → PR → merge.
 - Conventional commit prefixes used here: `feat:`, `fix:`, `ui:`, `ci:`, `chore:`, `docs:`, `rename:`, `i18n:`. Match the existing style.
-- Only create commits on explicit user request. CI (`test.yaml`) must be green before merge.
-- Release: push to `master` → `release.yaml` bumps semver, tags, builds image to `ghcr.io`. The release workflow expects `Containerfile` (not `Dockerfile`).
+- CI (`test.yaml`) must be green before merge: every push to `master` releases (semver bump, tag, image to `ghcr.io`).
 
 ## Demo CSV
 
